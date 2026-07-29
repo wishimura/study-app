@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>マイページ｜Citrus Learning</title>
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <div class="sidebar-overlay"></div>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">🍊</div>
+        <div>
+          <div class="brand-name">Citrus Learning</div>
+          <div class="brand-sub">シトラス・ラーニング</div>
+        </div>
+      </div>
+      <nav>
+        <div class="nav-group-label">学習</div>
+        <ul class="nav-list">
+          <li><a class="nav-link" href="home.html"><span class="icon">🏠</span>ホーム</a></li>
+          <li><a class="nav-link" href="review.html"><span class="icon">🔁</span>復習一覧<span class="nav-badge" data-review-badge></span></a></li>
+          <li><a class="nav-link active" href="mypage.html"><span class="icon">👤</span>マイページ</a></li>
+        </ul>
+      </nav>
+      <nav>
+        <div class="nav-group-label">運営者向け</div>
+        <ul class="nav-list">
+          <li><a class="nav-link" href="content-admin.html"><span class="icon">🛠️</span>コンテンツ管理</a></li>
+        </ul>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <div class="avatar" data-user-initial>太</div>
+          <div>
+            <div class="user-chip-name" data-user-name>さいたま 太郎</div>
+            <div class="user-chip-grade" data-user-grade>中学2年</div>
+          </div>
+        </div>
+        <a href="#" class="link-muted" data-logout style="display:block;margin-top:8px;padding-left:8px;">ログアウト</a>
+      </div>
+    </aside>
+
+    <div class="main-col">
+      <header class="topbar">
+        <button class="menu-toggle" data-menu-toggle>☰</button>
+        <div class="brand"><div class="brand-mark" style="width:32px;height:32px;font-size:16px;">🍊</div><div class="brand-name" style="font-size:14px;">Citrus Learning</div></div>
+      </header>
+
+      <main class="main">
+        <div class="page-header">
+          <div>
+            <div class="eyebrow">マイページ</div>
+            <div class="page-title">学習履歴・進捗</div>
+          </div>
+        </div>
+
+        <div class="card profile-card">
+          <div class="profile-avatar" id="profile-avatar">太</div>
+          <div>
+            <div class="profile-name" id="profile-name">-</div>
+            <div class="profile-email" id="profile-email">-</div>
+            <div style="margin-top:6px;display:flex;gap:8px;">
+              <span class="badge badge-orange" id="profile-grade">-</span>
+              <span class="badge badge-muted" id="profile-joined">-</span>
+            </div>
+          </div>
+          <button class="btn btn-outline profile-edit" onclick="showToast('デモ版のためプロフィール編集は無効化されています')">プロフィール編集</button>
+        </div>
+
+        <div class="grid grid-4" style="margin-bottom:10px;">
+          <div class="stat-card">
+            <div class="stat-icon orange">📝</div>
+            <div><div class="stat-value" id="ov-sessions">0</div><div class="stat-label">学習セッション数</div></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon lime">🎯</div>
+            <div><div class="stat-value" id="ov-accuracy">0%</div><div class="stat-label">総合正答率</div></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon lemon">🔁</div>
+            <div><div class="stat-value" id="ov-review">0</div><div class="stat-label">復習待ちの問題</div></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon grape">📚</div>
+            <div><div class="stat-value" id="ov-decks">0</div><div class="stat-label">学習した教科数</div></div>
+          </div>
+        </div>
+
+        <div class="grid grid-2" style="align-items:start;">
+          <div class="card">
+            <div class="section-title">教科ごとの進捗</div>
+            <div id="subject-progress-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="section-title">学習履歴</div>
+            <p id="history-empty" style="display:none;color:var(--color-text-muted);font-size:13.5px;">まだ学習履歴がありません。</p>
+            <div id="history-table-wrap" style="overflow-x:auto;">
+              <table class="history-table">
+                <thead>
+                  <tr><th>日付</th><th>教科</th><th>形式</th><th>結果</th></tr>
+                </thead>
+                <tbody id="history-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <a href="home.html"><span class="icon">🏠</span>ホーム</a>
+    <a href="review.html"><span class="icon">🔁</span>復習<span class="nav-badge" data-review-badge></span></a>
+    <a href="mypage.html" class="active"><span class="icon">👤</span>マイページ</a>
+    <a href="content-admin.html"><span class="icon">🛠️</span>管理</a>
+  </nav>
+
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/mypage.js"></script>
+</body>
+</html>

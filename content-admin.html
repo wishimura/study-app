@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>コンテンツ管理｜Citrus Learning</title>
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <div class="sidebar-overlay"></div>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">🍊</div>
+        <div>
+          <div class="brand-name">Citrus Learning</div>
+          <div class="brand-sub">シトラス・ラーニング</div>
+        </div>
+      </div>
+      <nav>
+        <div class="nav-group-label">学習</div>
+        <ul class="nav-list">
+          <li><a class="nav-link" href="home.html"><span class="icon">🏠</span>ホーム</a></li>
+          <li><a class="nav-link" href="review.html"><span class="icon">🔁</span>復習一覧<span class="nav-badge" data-review-badge></span></a></li>
+          <li><a class="nav-link" href="mypage.html"><span class="icon">👤</span>マイページ</a></li>
+        </ul>
+      </nav>
+      <nav>
+        <div class="nav-group-label">運営者向け</div>
+        <ul class="nav-list">
+          <li><a class="nav-link active" href="content-admin.html"><span class="icon">🛠️</span>コンテンツ管理</a></li>
+        </ul>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <div class="avatar" data-user-initial>太</div>
+          <div>
+            <div class="user-chip-name" data-user-name>さいたま 太郎</div>
+            <div class="user-chip-grade" data-user-grade>中学2年</div>
+          </div>
+        </div>
+        <a href="#" class="link-muted" data-logout style="display:block;margin-top:8px;padding-left:8px;">ログアウト</a>
+      </div>
+    </aside>
+
+    <div class="main-col">
+      <header class="topbar">
+        <button class="menu-toggle" data-menu-toggle>☰</button>
+        <div class="brand"><div class="brand-mark" style="width:32px;height:32px;font-size:16px;">🍊</div><div class="brand-name" style="font-size:14px;">Citrus Learning</div></div>
+      </header>
+
+      <main class="main">
+        <div class="page-header">
+          <div>
+            <div class="eyebrow">運営者向け機能</div>
+            <div class="page-title">コンテンツ管理</div>
+            <div class="page-subtitle">英単語・漢字・世界史など、教科を問わず問題データを追加できます。</div>
+          </div>
+        </div>
+
+        <div class="callout callout-warn" style="margin-bottom:22px;">
+          ⚠️ これはモック画面です。AIで生成した問題データは内容の正当性を保証できないため、公開前に人による確認をおすすめします。
+        </div>
+
+        <div class="admin-tabs">
+          <div class="admin-tab active" data-panel="panel-list">問題セット一覧</div>
+          <div class="admin-tab" data-panel="panel-import">新しい問題を流し込む</div>
+        </div>
+
+        <div class="admin-panel" id="panel-list">
+          <div class="card">
+            <div style="overflow-x:auto;">
+              <table class="deck-table">
+                <thead>
+                  <tr><th></th><th>タイトル</th><th>教科</th><th>学年</th><th>問題数</th><th>データ元</th><th>操作</th></tr>
+                </thead>
+                <tbody id="deck-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-panel" id="panel-import" style="display:none;">
+          <div class="grid grid-2" style="align-items:start;">
+            <div class="card">
+              <div class="section-title" style="margin-top:0;">1. 問題セットの情報</div>
+              <div class="form-group">
+                <label for="new-deck-name">タイトル</label>
+                <input type="text" id="new-deck-name" placeholder="例）世界史 中世ヨーロッパ編" />
+              </div>
+              <div class="form-group">
+                <label for="new-deck-subject">教科</label>
+                <select id="new-deck-subject">
+                  <option value="英語">英語</option>
+                  <option value="漢字">漢字</option>
+                  <option value="世界史">世界史</option>
+                  <option value="その他">その他</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="new-deck-grade">対象学年</label>
+                <input type="text" id="new-deck-grade" placeholder="例）中学3年" />
+              </div>
+
+              <div class="section-title">2. 問題データを貼り付け</div>
+              <div class="form-group">
+                <label for="csv-input">CSV形式（問題文, 正解, 誤答1, 誤答2, 誤答3）</label>
+                <textarea id="csv-input" rows="7" placeholder="ピラミッドが建設された文明は？, 古代エジプト文明, メソポタミア文明, インダス文明, 黄河文明"></textarea>
+                <div class="hint">1行につき1問。1列目が問題文、2列目が正解、3列目以降が誤答の選択肢です。</div>
+              </div>
+              <button class="btn btn-ghost btn-sm" data-sample-fill="ピラミッドが建設された文明は？, 古代エジプト文明, メソポタミア文明, インダス文明, 黄河文明
+「呼吸」の読み方は？, こきゅう, こきょう, こうきゅう, こうきょう
+apple, りんご, いぬ, ほん, くるま">サンプルデータを入力</button>
+
+              <div class="csv-preview-wrap" id="csv-preview-wrap" style="display:none;">
+                <div class="section-title" style="margin-bottom:6px;">プレビュー</div>
+                <div style="overflow-x:auto;">
+                  <table class="csv-preview-table" id="csv-preview-table"></table>
+                </div>
+              </div>
+
+              <button class="btn btn-primary btn-block" id="import-btn" style="margin-top:18px;" disabled>取り込む</button>
+            </div>
+
+            <div class="card">
+              <div class="section-title" style="margin-top:0;">今後の拡張イメージ</div>
+              <div class="callout callout-info" style="margin-bottom:12px;">
+                📄 CSV / Excel ファイルのアップロード機能
+              </div>
+              <div class="callout callout-info" style="margin-bottom:12px;">
+                🤖 AIによる問題文の自動生成（教科書範囲を指定）
+              </div>
+              <div class="callout callout-info" style="margin-bottom:12px;">
+                🔊 音声合成APIと連携した発音データの自動生成
+              </div>
+              <div class="callout callout-success">
+                ✅ 学校・自治体単位での教材共有・非公開設定
+              </div>
+
+              <div class="upload-zone" style="margin-top:20px;" onclick="showToast('デモ版のためファイルアップロードは無効化されています')">
+                <div class="emoji">📤</div>
+                <h4>CSV / Excel ファイルをドラッグ＆ドロップ</h4>
+                <p>（このモックでは上のテキスト入力からお試しください）</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <a href="home.html"><span class="icon">🏠</span>ホーム</a>
+    <a href="review.html"><span class="icon">🔁</span>復習<span class="nav-badge" data-review-badge></span></a>
+    <a href="mypage.html"><span class="icon">👤</span>マイページ</a>
+    <a href="content-admin.html" class="active"><span class="icon">🛠️</span>管理</a>
+  </nav>
+
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/admin.js"></script>
+</body>
+</html>

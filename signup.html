@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>アカウント登録｜Citrus Learning</title>
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <div class="auth-wrap">
+    <div class="auth-visual">
+      <div class="brand">
+        <div class="brand-mark">🍊</div>
+        <div>
+          <div class="brand-name">Citrus Learning</div>
+          <div class="brand-sub" style="color:rgba(255,255,255,0.85);">シトラス・ラーニング</div>
+        </div>
+      </div>
+      <div>
+        <h1>アカウントを作って、<br />学習の記録を残そう。</h1>
+        <p>メールアドレスとパスワードだけで簡単に登録できます。学年を選ぶと、あなたに合った問題セットからスタートできます。</p>
+        <div class="auth-points" style="margin-top:28px;">
+          <div class="auth-point"><span class="icon">✅</span>4択テスト・フラッシュカードどちらも利用可能</div>
+          <div class="auth-point"><span class="icon">🧩</span>英単語（中1〜中3）・漢字・世界史に対応</div>
+          <div class="auth-point"><span class="icon">📊</span>どこまで進んだか、マイページでひと目に</div>
+        </div>
+      </div>
+      <div style="font-size:12px;opacity:0.85;">HTMLモック版 / さいたま市 社会実験プロジェクト</div>
+    </div>
+
+    <div class="auth-form-col">
+      <div class="auth-box">
+        <h2>アカウント登録</h2>
+        <p class="sub">30秒で登録が完了します。</p>
+
+        <div class="form-error" id="signup-error"></div>
+
+        <form id="signup-form" novalidate>
+          <div class="form-group">
+            <label for="name">お名前（ニックネーム可）</label>
+            <input type="text" id="name" placeholder="例）さいたま 太郎" autocomplete="name" />
+          </div>
+          <div class="form-group">
+            <label for="email">メールアドレス</label>
+            <input type="email" id="email" placeholder="you@example.com" autocomplete="email" />
+          </div>
+          <div class="form-group">
+            <label for="password">パスワード</label>
+            <input type="password" id="password" placeholder="6文字以上" autocomplete="new-password" />
+            <div class="hint">6文字以上で設定してください。</div>
+          </div>
+          <div class="form-group">
+            <label>学年</label>
+            <div class="select-grade">
+              <label class="grade-choice"><input type="radio" name="grade" value="中学1年" /><span>中1</span></label>
+              <label class="grade-choice"><input type="radio" name="grade" value="中学2年" checked /><span>中2</span></label>
+              <label class="grade-choice"><input type="radio" name="grade" value="中学3年" /><span>中3</span></label>
+              <label class="grade-choice"><input type="radio" name="grade" value="その他" /><span>その他</span></label>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block btn-lg">登録する</button>
+        </form>
+
+        <p class="auth-foot">すでにアカウントをお持ちの方は <a href="login.html">ログイン</a></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/signup.js"></script>
+</body>
+</html>

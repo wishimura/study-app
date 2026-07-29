@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>フラッシュカード｜Citrus Learning</title>
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <div class="sidebar-overlay"></div>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">🍊</div>
+        <div>
+          <div class="brand-name">Citrus Learning</div>
+          <div class="brand-sub">シトラス・ラーニング</div>
+        </div>
+      </div>
+      <nav>
+        <div class="nav-group-label">学習</div>
+        <ul class="nav-list">
+          <li><a class="nav-link active" href="home.html"><span class="icon">🏠</span>ホーム</a></li>
+          <li><a class="nav-link" href="review.html"><span class="icon">🔁</span>復習一覧<span class="nav-badge" data-review-badge></span></a></li>
+          <li><a class="nav-link" href="mypage.html"><span class="icon">👤</span>マイページ</a></li>
+        </ul>
+      </nav>
+      <nav>
+        <div class="nav-group-label">運営者向け</div>
+        <ul class="nav-list">
+          <li><a class="nav-link" href="content-admin.html"><span class="icon">🛠️</span>コンテンツ管理</a></li>
+        </ul>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <div class="avatar" data-user-initial>太</div>
+          <div>
+            <div class="user-chip-name" data-user-name>さいたま 太郎</div>
+            <div class="user-chip-grade" data-user-grade>中学2年</div>
+          </div>
+        </div>
+        <a href="#" class="link-muted" data-logout style="display:block;margin-top:8px;padding-left:8px;">ログアウト</a>
+      </div>
+    </aside>
+
+    <div class="main-col">
+      <header class="topbar">
+        <button class="menu-toggle" data-menu-toggle>☰</button>
+        <div class="brand"><div class="brand-mark" style="width:32px;height:32px;font-size:16px;">🍊</div><div class="brand-name" style="font-size:14px;">Citrus Learning</div></div>
+      </header>
+
+      <main class="main">
+        <div class="flash-shell">
+          <div class="page-header" style="margin-bottom:16px;">
+            <div>
+              <div class="eyebrow">フラッシュカード</div>
+              <div class="page-title" id="deck-title" style="font-size:20px;">読み込み中…</div>
+            </div>
+            <a class="btn btn-ghost btn-sm" href="home.html">✕ 終了する</a>
+          </div>
+
+          <div class="flash-stage" id="flash-stage">
+            <div class="flashcard" id="flip-card">
+              <div class="flashcard-inner">
+                <div class="flashcard-face flashcard-front">
+                  <div class="flashcard-word" id="card-front-word">-</div>
+                  <div class="flashcard-reading" id="card-front-sub">-</div>
+                  <div class="flashcard-hint">タップして裏面を見る</div>
+                </div>
+                <div class="flashcard-face flashcard-back">
+                  <div class="flashcard-word" id="card-back-word">-</div>
+                  <div class="flashcard-hint">タップして表面に戻る</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flash-controls" id="flash-controls">
+            <button class="btn btn-icon btn-speak" id="speak-btn" title="音声を再生">🔊</button>
+          </div>
+          <div class="speak-hint" style="margin-bottom:18px;">🔊 ボタンは何度でも押して聞き直せます</div>
+
+          <div class="flash-know-row" id="flash-know-row">
+            <button class="btn btn-outline" id="unknown-btn">🙁 まだ覚えていない</button>
+            <button class="btn btn-secondary" id="know-btn">😀 覚えた</button>
+          </div>
+
+          <div class="flash-counter" id="flash-counter">1 / 10 枚目</div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <a href="home.html"><span class="icon">🏠</span>ホーム</a>
+    <a href="review.html"><span class="icon">🔁</span>復習<span class="nav-badge" data-review-badge></span></a>
+    <a href="mypage.html"><span class="icon">👤</span>マイページ</a>
+    <a href="content-admin.html"><span class="icon">🛠️</span>管理</a>
+  </nav>
+
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/flashcard.js"></script>
+</body>
+</html>

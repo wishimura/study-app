@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ログイン｜Citrus Learning</title>
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <div class="auth-wrap">
+    <div class="auth-visual">
+      <div class="brand">
+        <div class="brand-mark">🍊</div>
+        <div>
+          <div class="brand-name">Citrus Learning</div>
+          <div class="brand-sub" style="color:rgba(255,255,255,0.85);">シトラス・ラーニング</div>
+        </div>
+      </div>
+      <div>
+        <h1>おかえりなさい。<br />今日も少しずつ、続けよう。</h1>
+        <p>ログインすると、学習履歴・進捗・復習一覧が引き続き利用できます。</p>
+        <div class="auth-points" style="margin-top:28px;">
+          <div class="auth-point"><span class="icon">🔁</span>間違えた問題は復習一覧に自動保存</div>
+          <div class="auth-point"><span class="icon">📈</span>マイページで学習履歴をいつでも確認</div>
+          <div class="auth-point"><span class="icon">🔊</span>発音は何度でも聞き直せます</div>
+        </div>
+      </div>
+      <div style="font-size:12px;opacity:0.85;">HTMLモック版 / さいたま市 社会実験プロジェクト</div>
+    </div>
+
+    <div class="auth-form-col">
+      <div class="auth-box">
+        <h2>ログイン</h2>
+        <p class="sub">メールアドレスとパスワードを入力してください。</p>
+
+        <div class="form-error" id="login-error"></div>
+
+        <form id="login-form" novalidate>
+          <div class="form-group">
+            <label for="email">メールアドレス</label>
+            <input type="email" id="email" placeholder="you@example.com" autocomplete="email" />
+          </div>
+          <div class="form-group">
+            <label for="password">パスワード</label>
+            <input type="password" id="password" placeholder="••••••••" autocomplete="current-password" />
+          </div>
+          <button type="submit" class="btn btn-primary btn-block btn-lg">ログイン</button>
+        </form>
+
+        <div class="auth-divider">または</div>
+        <button id="demo-login" class="btn btn-outline btn-block">デモアカウントで試す</button>
+
+        <p class="auth-foot">アカウントをお持ちでない方は <a href="signup.html">新規登録</a></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/login.js"></script>
+</body>
+</html>
